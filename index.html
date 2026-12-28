@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>TESOL 포트폴리오 교육과정 안내</title>
+<title>AI 웹 제작 포트폴리오 과정 안내</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{
@@ -170,15 +170,28 @@
   .loop-note{margin-top:18px;background:var(--green-bg);border-radius:16px;padding:18px 22px;font-size:15px}
   .loop-note b{color:var(--green-d)}
 
-  /* quote */
-  .quote{background:var(--ink);color:var(--bg);border-radius:24px;padding:40px 44px}
-  .quote p{font-size:clamp(19px,2.8vw,26px);font-weight:700;line-height:1.55;letter-spacing:-.01em}
-  .quote .em{color:#3ddc97}
-  @media (prefers-color-scheme: dark){ .quote .em{color:#2fce8d} }
-  .quote small{display:block;margin-top:18px;font-size:14.5px;opacity:.8;font-weight:500;line-height:1.65}
-  .quote ul{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .quote li{font-size:14.5px;line-height:1.6;padding-top:14px;border-top:2px solid rgba(61,220,151,.45)}
-  .quote li b{display:block;font-size:15.5px;margin-bottom:3px}
+  /* portfolio presentation */
+  .present-flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-bottom:18px}
+  .present-step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 24px;text-align:center}
+  .present-step:not(:last-child)::after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);
+    font-size:20px;font-weight:800;color:var(--green-d);z-index:1}
+  .present-step .en{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
+  .present-step .time{font-size:40px;font-weight:800;line-height:1.15;margin:8px 0 4px;letter-spacing:-.03em}
+  .present-step .time small{font-size:17px;font-weight:700;color:var(--muted)}
+  .present-step h3{font-size:17px;font-weight:800;margin-bottom:6px}
+  .present-step p{font-size:14.5px;color:var(--muted)}
+  .panel-note{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--indigo-bg);
+    border-radius:16px;padding:18px 22px;font-size:15px;margin-bottom:18px}
+  .panel-note b{font-weight:800}
+  .panel-note .who{display:inline-flex;gap:8px;flex-wrap:wrap}
+  .panel-note .who span{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:5px 13px;font-size:13.5px;font-weight:700}
+  .link-map{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .link-map article{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .link-map .no{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--green-d);margin-bottom:10px}
+  .link-map h3{font-size:18px;font-weight:800;margin-bottom:8px}
+  .link-map p{font-size:14.5px;color:var(--muted)}
+  .link-map p b{color:var(--ink)}
 
   /* faq */
   .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
@@ -213,8 +226,9 @@
     .cmp-row{grid-template-columns:1fr;gap:8px;padding:18px 20px}
     .cmp-row.head{display:none}
     .cmp-row .cell-label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--green-d);margin-bottom:2px}
-    .quote{padding:30px 24px}
-    .quote ul{grid-template-columns:1fr}
+    .present-flow{grid-template-columns:1fr;gap:22px}
+    .present-step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-21px;transform:translateX(-50%)}
+    .link-map{grid-template-columns:1fr}
     .verdict{padding:22px 20px}
     section{padding:38px 0}
     .road{margin-left:23px}
@@ -229,7 +243,7 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">TESOL 졸업 포트폴리오 제작 과정</span>
+      <span class="eyebrow">AI 웹 제작 포트폴리오 과정</span>
       <h1>교수 철학부터<br><span class="hl">AI 학습 웹사이트</span>까지,<br>포트폴리오를 함께 완성합니다</h1>
       <p class="lead">
         졸업 포트폴리오는 수업에서 배운 이론을 실제 교재와 수업으로 증명하는 캡스톤입니다.
@@ -249,6 +263,7 @@
         <a href="#portfolio">포트폴리오 구성</a>
         <a href="#continue">학습을 이어가는 법</a>
         <a href="#diff">개발자 과정과의 차이</a>
+        <a href="#presentation">포트폴리오 발표</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
       <p class="hero-note">옆 화면은 <b>함께 만들 결과물의 예시</b>입니다. 직접 눌러보세요 — 정답 여부에 따라 다음 난이도가 조정되는 적응형 구조까지가 목표입니다.</p>
@@ -303,7 +318,7 @@
             <li>프로그램에서의 <b>학습을 증명</b>하는가</li>
             <li><b>이론·연구와 실제</b>를 잇는가</li>
             <li>본인에게 쓸모 있고 동료에게 <b>교육적 가치</b>가 있는가</li>
-            <li>발표는 준비 5분 + 발표 10분 + 질의응답 10분, 심사위원 3인</li>
+            <li>발표는 준비 5분 + 발표 10분 + 질의응답 10분, 패널은 평가자 2명·지도교수 1명</li>
           </ul>
         </article>
         <article>
@@ -586,8 +601,8 @@
         </div>
         <div class="outline-row">
           <div class="no">05</div>
-          <h3>Presentation<small>발표 10분 + 질의응답 10분</small></h3>
-          <p>교수 철학 → 단원 계획·교재 → 웹사이트가 어떻게 연결되는지 설명하고, 머신러닝·RAG 설계 근거로 질의응답을 방어합니다. 만드는 것에서 끝나지 않고 <b>설명할 수 있는 상태</b>까지가 완성입니다.</p>
+          <h3>Presentation<small>준비 5분 + 발표 10분 + 질의응답 10분</small></h3>
+          <p>평가자 2명과 지도교수 1명으로 구성된 패널 앞에서, 교수 철학·수업 계획·수업 계획 및 자료 세 섹션의 연관성을 종합적으로 제시합니다. 머신러닝·RAG 설계 근거로 질의응답까지 답할 수 있는 상태가 완성입니다.</p>
         </div>
       </div>
     </div>
@@ -641,7 +656,7 @@
         <p>코딩을 배우는 건 같아 보여도, 목표와 산출물과 평가 기준이 다릅니다. 이 과정은 개발자를 만드는 과정이 아니라, 교육 전문가가 자기 교재를 제품으로 증명하는 과정입니다.</p>
       </div>
       <div class="cmp" role="table" aria-label="개발자 과정과 이 학습과정의 차이">
-        <div class="cmp-row head" role="row"><div>구분</div><div>일반 개발자 과정</div><div class="ours">이 학습과정 (TESOL 포트폴리오)</div></div>
+        <div class="cmp-row head" role="row"><div>구분</div><div>일반 개발자 과정</div><div class="ours">AI 웹 제작 포트폴리오 과정</div></div>
         <div class="cmp-row" role="row">
           <h3>목표</h3>
           <p><span class="cell-label">개발자 과정</span>서비스를 개발해 개발 직무에 취업하는 것</p>
@@ -671,18 +686,64 @@
     </div>
   </section>
 
-  <!-- 차별성 -->
-  <section>
+  <!-- 포트폴리오 발표 -->
+  <section id="presentation">
     <div class="wrap">
-      <div class="quote">
-        <p>포트폴리오는 혼자 끙끙대며 만드는 과제가 아닙니다.<br><span class="em">저희 학원에서 함께 배우고 함께 만들면,</span><br>교수 철학부터 AI 학습 웹사이트, 발표 방어까지 하나의 이야기로 완성됩니다.</p>
-        <small>어차피 다 같이 만드는 포트폴리오라면, 차이는 “무엇을 얼마나 연결해서 보여주는가”에서 납니다. 학교에 직접 알아보고 교차 검증한 기준 위에, 교재와 데이터와 AI가 한 몸으로 돌아가는 결과물을 얹는 것 — 그게 저희 학원에서 배우고 만드는 포트폴리오의 차별성입니다.</small>
-        <ul>
-          <li><b>기준부터 다릅니다</b>홈페이지 Portfolio Overview와 대학원 전화 확인을 교차 검증한 구성 요소·심사 기준에 맞춰 설계합니다.</li>
-          <li><b>교재와 앱이 한 몸입니다</b>첨부 교재가 RAG로 AI 튜터의 근거가 되어, 교재 따로 앱 따로가 아닌 하나의 결과물이 됩니다.</li>
-          <li><b>설명까지 완성합니다</b>머신러닝·딥러닝 설계 근거와 데이터 분석 기록으로, 10분 발표와 질의응답을 방어할 수 있게 준비합니다.</li>
-        </ul>
+      <div class="sec-head">
+        <span class="kicker">Portfolio Presentation</span>
+        <h2>포트폴리오 발표 — 준비 5분, 발표 10분, 질의응답 10분</h2>
+        <p>포트폴리오 발표는 5분간의 준비 시간, 10분간의 발표, 그리고 3명의 교수진으로 구성된 패널의 진행 하에 10분간의 질의응답 시간으로 구성됩니다. 만드는 것에서 끝나지 않고, 정해진 시간 안에 설명하고 답할 수 있어야 합니다.</p>
       </div>
+
+      <div class="present-flow" aria-label="포트폴리오 발표 진행 순서">
+        <article class="present-step">
+          <div class="en">Setup</div>
+          <div class="time">5<small>분</small></div>
+          <h3>준비</h3>
+          <p>발표 자료와 AI 학습 웹사이트 시연 환경을 점검하는 시간입니다. 링크가 열리는지, 보여줄 화면 순서가 맞는지 확인합니다.</p>
+        </article>
+        <article class="present-step">
+          <div class="en">Presentation</div>
+          <div class="time">10<small>분</small></div>
+          <h3>발표</h3>
+          <p>포트폴리오의 내용을 종합적으로 설명합니다. 특히 아래 세 가지 섹션 간의 연관성을 명확히 제시해야 합니다.</p>
+        </article>
+        <article class="present-step">
+          <div class="en">Q&amp;A</div>
+          <div class="time">10<small>분</small></div>
+          <h3>질의응답</h3>
+          <p>패널의 질문에 답하는 시간입니다. 설계 근거와 검증 기록을 들어, 왜 이렇게 만들었는지를 설명합니다.</p>
+        </article>
+      </div>
+
+      <div class="panel-note">
+        <b>심사 패널은 교수진 3명</b>
+        <span class="who"><span>평가자 2명</span><span>지도교수 1명</span></span>
+        <span>세 명의 교수진으로 구성된 패널이 발표와 질의응답을 진행합니다.</span>
+      </div>
+
+      <div class="sec-head" style="margin-bottom:20px">
+        <h2 style="font-size:clamp(20px,2.6vw,26px)">발표에서 연결해 보여줘야 할 세 가지 섹션</h2>
+        <p>AI 웹 제작 포트폴리오 과정에서는 이 세 섹션이 따로 노는 자료가 아니라, 하나의 흐름으로 이어지도록 설계하고 발표 연습까지 이어갑니다.</p>
+      </div>
+      <div class="link-map">
+        <article>
+          <div class="no">SECTION 01</div>
+          <h3>교수 철학</h3>
+          <p>“나는 왜 이렇게 가르치는가”를 먼저 세웁니다. 적응형 난이도, 복습 설계, AI 피드백 방식이 모두 이 철학에서 나왔다는 출발점을 발표에서 분명히 밝힙니다.</p>
+        </article>
+        <article>
+          <div class="no">SECTION 02</div>
+          <h3>수업 계획</h3>
+          <p>교수 철학이 실제 수업으로 어떻게 옮겨졌는지 보여줍니다. 단원 계획과 수업안의 목표·순서·활동이 철학과 <b>어떻게 맞물리는지</b>를 연결해 설명합니다.</p>
+        </article>
+        <article>
+          <div class="no">SECTION 03</div>
+          <h3>수업 계획 및 자료</h3>
+          <p>첨부 교재와 AI 학습 웹사이트가 수업 계획을 실제로 구현한 증거입니다. 교재 기반 AI 튜터(RAG)와 학습 데이터 분석 기록으로, 자료가 수업 목표를 어떻게 뒷받침하는지 시연합니다.</p>
+        </article>
+      </div>
+      <p class="loop-note"><b>발표 준비의 핵심:</b> 10분 안에 세 섹션의 연관성을 종합적으로 제시하고, 이어지는 10분 질의응답에서 머신러닝·RAG 설계 근거와 데이터 검증 기록으로 답할 수 있는 상태까지 준비합니다.</p>
     </div>
   </section>
 
@@ -833,13 +894,15 @@
   /* ---------- 상담 요약 복사 ---------- */
   var copyBtn = document.getElementById('copyBtn');
   var SUMMARY = [
-    '[TESOL 포트폴리오 교육과정 안내]',
+    '[AI 웹 제작 포트폴리오 과정 안내]',
     '',
     '설계 근거',
     '- 담당 멘토가 학교에 직접 알아본 내용을 토대로 만든 교육과정',
     '- TESOL대학원 홈페이지 Portfolio Overview + 대학원 전화 확인 교차 검증',
     '- 포트폴리오 구성: 교수 철학 / 단원 계획(수업안 4개+첨부 교재) / 성찰 저널 / ELT 수업 시연·ELT MT 교육 웹사이트',
-    '- 심사 기준: 통합·적용, 학습 증명, 이론과 실제 연결, 본인·동료에게 가치 / 발표 10분+질의응답 10분, 심사위원 3인',
+    '- 심사 기준: 통합·적용, 학습 증명, 이론과 실제 연결, 본인·동료에게 가치',
+    '- 포트폴리오 발표: 준비(Setup) 5분 → 발표(Presentation) 10분 → 질의응답(Q&A) 10분, 패널은 평가자 2명+지도교수 1명(교수진 3명)',
+    '- 발표 콘텐츠: 포트폴리오 내용을 종합적으로 설명하고, 교수 철학·수업 계획·수업 계획 및 자료 세 섹션 간의 연관성을 명확히 제시',
     '- 3학기 시작부터 준비해 4학기 후반 완성하는 일정',
     '',
     '포트폴리오에 머신러닝·딥러닝이 들어가는 이유',
@@ -860,7 +923,7 @@
     '개발자 과정과의 차이',
     '개발자 과정은 서비스 개발·개발 직무 취업이 목표, 이 과정은 졸업 포트폴리오 증거물 완성이 목표. 배우는 범위는 교재 구현에 필요한 만큼, 평가 기준은 교수법 근거·학습 효과·발표 방어입니다.',
     '',
-    '포트폴리오는 혼자 만드는 과제가 아닙니다. 학원에서 함께 배우고 함께 만들면 교수 철학부터 AI 학습 웹사이트, 발표 방어까지 하나의 이야기로 완성됩니다.'
+    'AI 웹 제작 포트폴리오 과정에서는 교수 철학·수업 계획·수업 계획 및 자료의 연관성을 10분 발표로 제시하고, 10분 질의응답까지 준비합니다.'
   ].join('\n');
   copyBtn.addEventListener('click', function(){
     function done(){
