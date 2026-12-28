@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TESOL 포트폴리오 교육과정 안내</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#f3f5fa; --surface:#ffffff; --surface2:#eef1f8; --ink:#141a2e; --muted:#5b6478;
+    --line:#dde2ee; --green:#0a9d63; --green-d:#07794c; --green-bg:#e2f5ec;
+    --indigo:#3b4bd8; --indigo-bg:#e6e9fd; --coral:#e8502f; --coral-bg:#fdeae5;
+    --amber:#b97a08; --amber-bg:#fdf1d7; --phone:#141a2e; --shadow:0 18px 44px rgba(20,26,46,.13);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1220; --surface:#161e33; --surface2:#1c2742; --ink:#eef1fa; --muted:#a3adc4;
+      --line:#2a3552; --green:#2fce8d; --green-d:#2fce8d; --green-bg:#123528;
+      --indigo:#8b98ff; --indigo-bg:#232c5c; --coral:#ff8a6b; --coral-bg:#3d2018;
+      --amber:#f2c14e; --amber-bg:#3a2f10; --phone:#05080f; --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Noto Sans KR",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.25;margin:0;letter-spacing:-.02em}
+  p{margin:0}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--green-bg);color:var(--green-d);
+    font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:800;margin:18px 0 16px}
+  .hero h1 .hl{color:var(--green-d);box-shadow:inset 0 -0.42em 0 var(--green-bg)}
+  .hero .lead{font-size:17px;color:var(--muted);max-width:34em}
+  .hero .lead strong{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .chips a{text-decoration:none;font-size:14px;font-weight:600;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;
+    display:inline-flex;align-items:center;transition:border-color .15s,transform .15s}
+  .chips a:hover{border-color:var(--green);transform:translateY(-1px)}
+  .hero-note{margin-top:22px;font-size:14px;color:var(--muted)}
+  .hero-note b{color:var(--ink)}
+
+  /* phone demo */
+  .demo-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .phone{width:min(340px,100%);background:var(--phone);border-radius:40px;padding:12px;box-shadow:var(--shadow)}
+  .screen{background:var(--surface);border-radius:30px;padding:22px 20px 20px;min-height:520px;display:flex;flex-direction:column}
+  .app-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .app-top .x{color:var(--muted);font-size:18px;line-height:1}
+  .progress{flex:1;height:14px;border-radius:999px;background:var(--surface2);overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .4s ease}
+  .streak{font-weight:800;color:var(--coral);font-size:15px;white-space:nowrap}
+  .q-kind{font-size:13px;font-weight:700;color:var(--indigo);letter-spacing:.02em}
+  .q-text{font-size:21px;font-weight:800;margin:8px 0 4px;line-height:1.4}
+  .q-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{text-align:left;background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;
+    border-radius:16px;padding:13px 16px;font-size:16px;font-weight:600;color:var(--ink);
+    transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--indigo)}
+  .opt.sel{border-color:var(--indigo);background:var(--indigo-bg)}
+  .opt.right{border-color:var(--green);background:var(--green-bg)}
+  .opt.wrong{border-color:var(--coral);background:var(--coral-bg)}
+  .opt:disabled{cursor:default;opacity:1}
+  .feedback{margin-top:16px;border-radius:16px;padding:14px 16px;font-size:14.5px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-bg)}
+  .feedback.no{background:var(--coral-bg)}
+  .feedback b{display:block;font-size:16px;margin-bottom:2px}
+  .feedback .adapt{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--indigo)}
+  .check-btn{margin-top:auto;width:100%;border:0;border-radius:16px;padding:15px;
+    background:var(--green);color:#fff;font-size:16px;font-weight:800;letter-spacing:.04em;
+    box-shadow:0 4px 0 var(--green-d);transition:filter .15s}
+  .check-btn:hover{filter:brightness(1.06)}
+  .check-btn:disabled{background:var(--surface2);color:var(--muted);box-shadow:0 4px 0 var(--line);cursor:default}
+  .spacer{height:18px}
+  .demo-cap{font-size:13.5px;color:var(--muted);text-align:center;max-width:340px}
+  .demo-cap b{color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0}
+  .sec-head{margin-bottom:30px;max-width:48em}
+  .sec-head .kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--green-d);text-transform:uppercase}
+  .sec-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;margin:8px 0 10px}
+  .sec-head p{color:var(--muted);font-size:16px}
+
+  /* cards */
+  .diag{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .diag article{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .diag .tag{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;margin-bottom:14px}
+  .diag .t1{background:var(--indigo-bg);color:var(--indigo)}
+  .diag .t2{background:var(--amber-bg);color:var(--amber)}
+  .diag .t3{background:var(--green-bg);color:var(--green-d)}
+  .diag h3{font-size:18px;font-weight:800;margin-bottom:8px}
+  .diag p{font-size:14.5px;color:var(--muted)}
+  .diag ul{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px}
+  .diag li{padding:5px 0 5px 20px;position:relative}
+  .diag li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .diag li b{color:var(--ink)}
+  .src-links{margin-top:18px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .src-links a{color:var(--indigo);font-weight:600;text-underline-offset:3px}
+
+  /* verdict + comparison */
+  .verdict{background:var(--indigo-bg);border-radius:20px;padding:26px 28px;margin-bottom:18px}
+  .verdict h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .verdict p{font-size:15.5px;max-width:58em}
+  .verdict p + p{margin-top:8px}
+  .cmp{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .cmp-row{display:grid;grid-template-columns:170px 1fr 1fr;gap:20px;padding:20px 26px;align-items:start}
+  .cmp-row + .cmp-row{border-top:1px solid var(--line)}
+  .cmp-row.head{background:var(--surface2);font-weight:800;font-size:14px;padding-top:14px;padding-bottom:14px}
+  .cmp-row h3{font-size:16px;font-weight:800}
+  .cmp-row p{font-size:14.5px;color:var(--muted)}
+  .cmp-row p b{color:var(--ink)}
+  .cmp-row .cell-label{display:none}
+
+  /* roadmap */
+  .road{position:relative;margin-left:27px}
+  .road::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;
+    background:linear-gradient(var(--green),var(--indigo))}
+  .step{position:relative;padding:0 0 22px 44px}
+  .step:last-child{padding-bottom:0}
+  .step .num{position:absolute;left:-27px;top:2px;width:54px;height:54px;border-radius:50%;
+    background:var(--surface);border:3px solid var(--green);display:flex;align-items:center;justify-content:center;
+    font-size:19px;font-weight:800;color:var(--green-d);z-index:1}
+  .step-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+  .step-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+  .step-top h3{font-size:21px;font-weight:800}
+  .badge{font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px}
+  .b-core{background:var(--green);color:#fff}
+  .b-req{background:var(--indigo-bg);color:var(--indigo)}
+  .b-new{background:var(--amber-bg);color:var(--amber)}
+  .step .why{color:var(--muted);font-size:15.5px;max-width:54em}
+  .step-cols{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:18px}
+  .step-cols h4{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+  .learn{margin:0;padding:0;list-style:none;font-size:14.5px}
+  .learn li{padding:4px 0 4px 22px;position:relative}
+  .learn li::before{content:"✓";position:absolute;left:0;color:var(--green-d);font-weight:800}
+  .output{background:var(--green-bg);border-radius:14px;padding:16px 18px}
+  .output h4{color:var(--green-d)}
+  .output p{font-size:14.5px;font-weight:600}
+
+  /* portfolio outline */
+  .outline{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .outline-row{display:grid;grid-template-columns:76px 220px 1fr;gap:18px;padding:22px 28px;align-items:start}
+  .outline-row + .outline-row{border-top:1px solid var(--line)}
+  .outline-row .no{font-size:26px;font-weight:800;color:var(--green-d);line-height:1.2}
+  .outline-row h3{font-size:17px;font-weight:800}
+  .outline-row p{color:var(--muted);font-size:14.5px}
+  .outline-row p b{color:var(--ink)}
+
+  /* priority tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:10px 20px;font-size:15px;font-weight:700}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .panel h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .panel > p{color:var(--muted);font-size:15.5px;max-width:52em}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 6px}
+  .flow .node{background:var(--surface2);border-radius:12px;padding:10px 16px;font-weight:700;font-size:14.5px}
+  .flow .node.hot{background:var(--green-bg);color:var(--green-d)}
+  .flow .arrow{color:var(--muted);font-weight:800}
+  .panel .result{margin-top:16px;font-size:15px}
+  .panel .result b{color:var(--green-d)}
+
+  /* quote */
+  .quote{background:var(--ink);color:var(--bg);border-radius:24px;padding:40px 44px}
+  .quote p{font-size:clamp(19px,2.8vw,26px);font-weight:700;line-height:1.55;letter-spacing:-.01em}
+  .quote .em{color:#3ddc97}
+  @media (prefers-color-scheme: dark){ .quote .em{color:#2fce8d} }
+  .quote small{display:block;margin-top:18px;font-size:14.5px;opacity:.75;font-weight:500;line-height:1.65}
+
+  /* faq */
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:16px;padding:18px 22px;min-height:44px;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:22px;font-weight:400;color:var(--green-d);flex:none}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 22px 20px;color:var(--muted);font-size:15px;max-width:58em}
+  .faq .a b{color:var(--ink)}
+  .faq .a a{color:var(--indigo);font-weight:600;text-underline-offset:3px}
+
+  /* footer */
+  .foot{padding:8px 0 64px}
+  .foot-box{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+  .foot-box h3{font-size:18px;font-weight:800;margin-bottom:4px}
+  .foot-box p{color:var(--muted);font-size:14.5px;max-width:38em}
+  .copy-btn{border:0;border-radius:14px;background:var(--indigo);color:#fff;font-weight:800;
+    padding:14px 24px;font-size:15px;flex:none}
+  @media (prefers-color-scheme: dark){ .copy-btn{color:#0d1220;background:var(--indigo)} }
+  .copy-btn:hover{filter:brightness(1.08)}
+  .fineprint{margin-top:18px;font-size:13px;color:var(--muted);max-width:64em}
+
+  @media (max-width:860px){
+    .hero{padding:30px 0 40px}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .diag{grid-template-columns:1fr}
+    .step-cols{grid-template-columns:1fr}
+    .outline-row{grid-template-columns:52px 1fr;gap:12px;padding:20px}
+    .outline-row p{grid-column:2}
+    .cmp-row{grid-template-columns:1fr;gap:8px;padding:18px 20px}
+    .cmp-row.head{display:none}
+    .cmp-row .cell-label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--green-d);margin-bottom:2px}
+    .quote{padding:30px 24px}
+    .verdict{padding:22px 20px}
+    section{padding:38px 0}
+    .road{margin-left:23px}
+    .step{padding-left:38px}
+    .step .num{left:-23px;width:46px;height:46px;font-size:16px}
+    .step-card{padding:22px 20px}
+    .panel{padding:22px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">AI 학습 앱 포트폴리오 로드맵</span>
+      <h1>영어교육 이론을<br><span class="hl">작동하는 AI 학습 앱</span>으로<br>증명하는 포트폴리오</h1>
+      <p class="lead">
+        Techniques와 Materials에서 배우는 교수법·교재 개발 이론은 이미 갖추고 계십니다.
+        부족한 건 그 이론을 결과물로 바꾸는 제작 역량입니다.
+        <strong>파이썬으로 학습 데이터를 다루고, LLM&amp;RAG로 교재를 근거로 답하는 AI 튜터를 붙여</strong>,
+        듀오링고식 학습 앱을 내 교재로 구현하는 순서로 설계했습니다.
+      </p>
+      <nav class="chips" aria-label="페이지 목차">
+        <a href="#official">공식 홈페이지 확인 결과</a>
+        <a href="#ml">머신러닝·딥러닝이 필요한가</a>
+        <a href="#roadmap">추천 교육과정 로드맵</a>
+        <a href="#portfolio">포트폴리오 구성안</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <p class="hero-note">이 화면은 <b>최종 결과물의 예시</b>입니다. 직접 눌러보세요 — 정답 여부에 따라 다음 난이도가 조정되는 적응형 구조까지가 목표입니다.</p>
+    </div>
+
+    <div class="demo-col">
+      <div class="phone" aria-label="학습 앱 결과물 예시 데모">
+        <div class="screen">
+          <div class="app-top">
+            <span class="x" aria-hidden="true">✕</span>
+            <div class="progress" role="progressbar" aria-label="학습 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="bar"></i></div>
+            <span class="streak" id="streak">🔥 0</span>
+          </div>
+          <div id="quizArea"></div>
+          <div class="feedback" id="feedback" role="status"></div>
+          <div class="spacer"></div>
+          <button class="check-btn" id="checkBtn" disabled>확인</button>
+        </div>
+      </div>
+      <p class="demo-cap"><b>결과물 예시 데모</b> — 퀴즈·즉각 피드백·진행률에 더해, 포트폴리오에서는 교재 근거 피드백(RAG)과 난이도 조정 로직이 이 구조 위에 얹힙니다.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 공식 확인 결과 -->
+  <section id="official">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Official Check</span>
+        <h2>공식 홈페이지에서 직접 확인한 내용</h2>
+        <p>한국외국어대학교 TESOL대학원 공식 홈페이지의 교육과정 페이지와 2026학년도 후기 신입생 오리엔테이션 학사 안내를 확인했습니다. 확인된 것과, 홈페이지에 공개되지 않은 것을 구분해 정리합니다.</p>
+      </div>
+      <div class="diag">
+        <article>
+          <span class="tag t3">확인됨 · 졸업 포트폴리오 기준</span>
+          <h3>“구체적인 결과물”이 공식 기준입니다</h3>
+          <p>공식 교육과정 페이지는 Graduating Portfolio를 프로그램 전체를 종합하는 캡스톤으로 정의하며, 세 가지 기준을 명시합니다.</p>
+          <ul>
+            <li><b>통합성</b> — 여러 과목의 지식을 연결해 적용할 것</li>
+            <li><b>구체적 결과물</b> — ESL/EFL 이론·연구를 실제와 잇는 산출물이 있을 것</li>
+            <li><b>실용성</b> — 본인에게 쓸모 있고 동료 전문가에게 교육적 가치가 있을 것</li>
+            <li>Lesson Design의 수업안과 Course Design의 단원 계획이 포트폴리오의 <b>주요 구성 요소</b>가 된다고 명시</li>
+          </ul>
+        </article>
+        <article>
+          <span class="tag t1">확인됨 · 학과와 핵심 과목</span>
+          <h3>ELT와 ELT Materials &amp; Technology</h3>
+          <p>TESOL대학원은 두 학과로 구성되며, 전공선택은 학과 간 교차수강이 가능합니다.</p>
+          <ul>
+            <li><b>ELT</b> 핵심: TESOL 1·2, Lesson Design, Course Design, Portfolio Development</li>
+            <li><b>ELT MT</b> 핵심: Introduction to LMS, Multimedia-Assisted Language Learning, Lesson Design, Course Design, Portfolio Development</li>
+            <li>선택 과목에 ELT Materials Development, Web Contents in English Education, Instructional Design for MALL, Data Analysis for TESOL 등 포함</li>
+          </ul>
+        </article>
+        <article>
+          <span class="tag t2">공개 안 됨 · 세부 양식 규격</span>
+          <h3>양식·페이지 규격은 홈페이지에 없습니다</h3>
+          <p>절차는 공개돼 있지만, 세부 작성 양식이나 분량 규격은 홈페이지에서 확인되지 않았습니다.</p>
+          <ul>
+            <li>포트폴리오 트랙: 총 <b>28학점</b>(전공필수 10 + 전공선택 18), Portfolio Development 이수 필수</li>
+            <li>졸업 트랙은 <b>2학기 수료 후 방학</b>에 신청, 지도교수 배정 후 발표·심사</li>
+            <li>심사용 원고, 제본, Turnitin 결과, PDF 업로드까지가 공개된 절차</li>
+            <li>세부 양식은 <b>Portfolio Development 수업과 지도교수</b>를 통해 확정해야 합니다</li>
+          </ul>
+        </article>
+      </div>
+      <p class="src-links">
+        <span>출처 (2026-12-28 확인):</span>
+        <a href="https://www.hufs.ac.kr/tesolgs/7601/subview.do" target="_blank" rel="noopener">TESOL대학원 교육과정 페이지</a>
+        <a href="https://tesolgs.hufs.ac.kr/bbs/tesolgs/1354/149471/download.do" target="_blank" rel="noopener">2026학년도 후기 오리엔테이션 학사 안내</a>
+      </p>
+      <p class="hero-note">참고로 홈페이지 표기 기준 “Techniques·Materials”라는 이름의 핵심 과목은 따로 없고, 교수 기법은 Lesson Design·TESOL 1·2에, 교재 개발은 ELT Materials Development 등에 대응합니다. 수강 중인 과목의 공식 명칭은 강의시간표에서 한 번 대조해 두는 것이 좋습니다.</p>
+    </div>
+  </section>
+
+  <!-- 머신러닝·딥러닝 필요 여부 -->
+  <section id="ml">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Machine Learning Question</span>
+        <h2>듀오링고처럼 하려면 머신러닝·딥러닝이 필요한가</h2>
+        <p>결론부터 말하면, 원리는 필요하지만 “모델을 처음부터 학습시키는 딥러닝”까지는 포트폴리오에 필요하지 않습니다.</p>
+      </div>
+      <div class="verdict">
+        <h3>필요한 건 딥러닝 모델 제작이 아니라, 개인화 원리의 이해와 구현입니다</h3>
+        <p>실제 듀오링고는 Birdbrain이라는 머신러닝 시스템으로 학습자별 정답 확률과 문항 난이도를 예측해, 너무 쉽지도 어렵지도 않은 문제를 골라줍니다. 간격 반복(언제 복습할지)도 같은 예측 모델이 맡습니다. 수천만 명의 학습 데이터로 매일 모델을 다시 학습시키는, 서비스 운영 규모의 AI입니다.</p>
+        <p>포트폴리오 프로토타입에는 그 규모의 데이터도, 모델 학습 인프라도 없습니다. 대신 <b>① 개인화 원리를 이해하고 ② 파이썬으로 규칙 기반 난이도 조정·복습 시점 추천을 구현하고 ③ LLM&amp;RAG로 교재 기반 피드백을 붙이는 것</b>이 심사 기준인 “이론을 실제 결과물로 연결”에 정확히 맞습니다. 데이터가 쌓인 뒤에야 머신러닝 모델 실습이 의미를 갖습니다.</p>
+      </div>
+      <div class="cmp" role="table" aria-label="듀오링고 운영 규모와 포트폴리오 프로토타입 비교">
+        <div class="cmp-row head" role="row"><div>구분</div><div>실제 듀오링고 (운영 규모)</div><div>포트폴리오 프로토타입 (목표 수준)</div></div>
+        <div class="cmp-row" role="row">
+          <h3>개인화 난이도</h3>
+          <p><span class="cell-label">실제 듀오링고</span>Birdbrain이 학습자 실력과 문항 난이도를 머신러닝으로 예측해 정답 확률이 적당한 문제를 선택</p>
+          <p><span class="cell-label">포트폴리오</span><b>정답률·반응 시간 기반 규칙</b>으로 난이도를 올리고 내리는 적응형 로직을 파이썬으로 구현하고 근거를 설명</p>
+        </div>
+        <div class="cmp-row" role="row">
+          <h3>복습 시점</h3>
+          <p><span class="cell-label">실제 듀오링고</span>단어별 망각 곡선을 예측하는 모델로 복습 타이밍을 개인별로 계산</p>
+          <p><span class="cell-label">포트폴리오</span><b>간격 반복 원리</b>(1일 → 3일 → 7일 등)를 학습 로그에 적용해 복습 큐를 자동 생성</p>
+        </div>
+        <div class="cmp-row" role="row">
+          <h3>콘텐츠·피드백</h3>
+          <p><span class="cell-label">실제 듀오링고</span>자체 콘텐츠 파이프라인과 LLM을 결합해 문항·대화·피드백을 대량 생산</p>
+          <p><span class="cell-label">포트폴리오</span><b>LLM&amp;RAG</b>로 본인 교재를 검색 근거 삼아 문항·해설·피드백을 생성하고 환각을 검증</p>
+        </div>
+        <div class="cmp-row" role="row">
+          <h3>데이터와 학습</h3>
+          <p><span class="cell-label">실제 듀오링고</span>하루 수억 건의 학습 기록으로 모델을 계속 재학습</p>
+          <p><span class="cell-label">포트폴리오</span>소규모 사용자 테스트 로그를 <b>파이썬으로 분석</b>해 개선점을 도출 — 머신러닝 모델 학습은 심화 단계</p>
+        </div>
+      </div>
+      <p class="src-links">
+        <span>출처:</span>
+        <a href="https://spectrum.ieee.org/duolingo" target="_blank" rel="noopener">IEEE Spectrum — How Duolingo’s AI Learns What You Need to Learn</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 진단 -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Diagnosis</span>
+        <h2>지금 위치에서 무엇이 필요한가</h2>
+        <p>공식 기준이 “이론을 실제와 잇는 구체적 결과물”인 만큼, 학원 과정은 이론을 앱과 교재로 바꾸는 제작 역량을 채우는 데 집중합니다.</p>
+      </div>
+      <div class="diag">
+        <article>
+          <span class="tag t1">이미 가진 것</span>
+          <h3>교수법과 교재 개발 이론</h3>
+          <p>학교 과정에서 채워지는 전문성입니다. 포트폴리오의 근거가 됩니다.</p>
+          <ul>
+            <li>Techniques — 교수 기법과 수업 설계</li>
+            <li>Materials — 교재 개발·평가 기준</li>
+            <li>Lesson Design·Course Design의 수업안·단원 계획</li>
+          </ul>
+        </article>
+        <article>
+          <span class="tag t2">채울 것</span>
+          <h3>AI 제작 역량</h3>
+          <p>이론을 화면과 교재로 옮기는 기술이 비어 있습니다. 학원 과정이 채우는 부분입니다.</p>
+          <ul>
+            <li>파이썬으로 학습 데이터·문항을 다루는 법</li>
+            <li>머신러닝 개인화 원리와 LLM&amp;RAG 활용</li>
+            <li>학습 웹/앱 제작과 화면·교재 디자인</li>
+          </ul>
+        </article>
+        <article>
+          <span class="tag t3">만들 결과물</span>
+          <h3>공식 기준에 맞는 포트폴리오</h3>
+          <p>통합성·구체적 결과물·실용성이라는 공식 기준을 그대로 충족하는 형태가 목표입니다.</p>
+          <ul>
+            <li>실제로 동작하는 AI 학습 웹/앱 데모</li>
+            <li>첨부 교재 — 워크시트·문항 세트</li>
+            <li>교수법 적용 근거와 제작·검증 기록</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 로드맵 -->
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Curriculum Roadmap</span>
+        <h2>추천 교육과정 — 이 순서로 배우면 됩니다</h2>
+        <p>단과목 나열이 아니라, 각 단계의 산출물이 다음 단계의 재료가 되는 연계 순서입니다. 파이썬과 LLM&amp;RAG를 중심에 두고, 머신러닝·딥러닝은 개인화 원리를 이해하고 작은 실습으로 검증하는 수준까지 포함했습니다.</p>
+      </div>
+
+      <div class="road">
+        <div class="step">
+          <div class="num">1</div>
+          <div class="step-card">
+            <div class="step-top"><h3>AI 파운데이션 · 프롬프트 입문</h3><span class="badge b-req">필수</span></div>
+            <p class="why">포트폴리오의 재료인 학습 콘텐츠를 만드는 단계입니다. ChatGPT·Gemini·Claude를 교육용으로 쓰는 법을 익히면, 교재 첨부용 콘텐츠 생산 속도가 여기서 갈립니다.</p>
+            <div class="step-cols">
+              <div>
+                <h4>배우는 것</h4>
+                <ul class="learn">
+                  <li>레벨별 문항·예문·지문 생성 프롬프트 설계</li>
+                  <li>오답 피드백 문구, 해설 자동 생성</li>
+                  <li>학습 목표에 맞는 콘텐츠 검수·수정 기준</li>
+                </ul>
+              </div>
+              <div class="output">
+                <h4>포트폴리오 산출물</h4>
+                <p>문항 세트와 피드백 설계 문서 — 교재 첨부의 원재료</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">2</div>
+          <div class="step-card">
+            <div class="step-top"><h3>파이썬 기초 — AI·데이터 활용</h3><span class="badge b-new">신규 추가</span><span class="badge b-req">필수</span></div>
+            <p class="why">LLM&amp;RAG와 개인화 로직을 실제로 구현하려면 파이썬이 필요합니다. 개발자가 되는 과정이 아니라, AI API를 호출하고 학습 데이터를 다루는 데 필요한 만큼만 배우는 단계입니다.</p>
+            <div class="step-cols">
+              <div>
+                <h4>배우는 것</h4>
+                <ul class="learn">
+                  <li>문항·단어 데이터를 파일로 읽고 가공하기</li>
+                  <li>AI API 호출로 문항 생성·피드백 자동화</li>
+                  <li>학습 로그(정답률·반응 시간) 집계와 시각화</li>
+                </ul>
+              </div>
+              <div class="output">
+                <h4>포트폴리오 산출물</h4>
+                <p>콘텐츠 자동화 스크립트와 학습 데이터 분석 자료</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">3</div>
+          <div class="step-card">
+            <div class="step-top"><h3>머신러닝·딥러닝 이해 — 개인화 원리</h3><span class="badge b-new">신규 추가</span><span class="badge b-req">필수 이해</span></div>
+            <p class="why">듀오링고식 개인화가 어떤 원리로 돌아가는지 이해하는 단계입니다. 딥러닝 모델을 처음부터 학습시키는 과정이 아니라, 학습자 모델·난이도 예측·간격 반복의 개념을 익히고 작은 데이터로 실습해 포트폴리오에서 설명할 수 있게 만드는 것이 목표입니다.</p>
+            <div class="step-cols">
+              <div>
+                <h4>배우는 것</h4>
+                <ul class="learn">
+                  <li>학습자 모델과 문항 난이도 추정 개념</li>
+                  <li>간격 반복과 망각 곡선, 복습 시점 추천 원리</li>
+                  <li>작은 학습 로그로 정답률 패턴 분석 실습</li>
+                </ul>
+              </div>
+              <div class="output">
+                <h4>포트폴리오 산출물</h4>
+                <p>적응형 난이도·복습 로직 설계 근거 문서</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">4</div>
+          <div class="step-card">
+            <div class="step-top"><h3>LLM &amp; RAG — 교재 기반 AI 튜터</h3><span class="badge b-new">신규 추가</span><span class="badge b-core">핵심</span></div>
+            <p class="why">포트폴리오의 차별점이 나오는 단계입니다. 본인 교재를 검색 근거로 삼아 답하는 AI 튜터를 만들면, “교재와 앱이 하나로 연결된 결과물”이라는 공식 기준을 가장 직접적으로 충족합니다.</p>
+            <div class="step-cols">
+              <div>
+                <h4>배우는 것</h4>
+                <ul class="learn">
+                  <li>교재 문서를 나누고 임베딩해 검색 가능하게 만들기</li>
+                  <li>교재 근거로 문항·해설·피드백을 생성하는 RAG 구조</li>
+                  <li>환각 검증과 출처 표시로 신뢰도 확보하기</li>
+                </ul>
+              </div>
+              <div class="output">
+                <h4>포트폴리오 산출물</h4>
+                <p>교재 기반 AI 튜터와 RAG 설계·검증 기록</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">5</div>
+          <div class="step-card">
+            <div class="step-top"><h3>AI 에이전트 + 바이브 코딩 (학습 웹/앱 제작)</h3><span class="badge b-core">핵심</span></div>
+            <p class="why">앞 단계의 콘텐츠와 AI 튜터를 실제 학습 화면으로 완성하는 단계입니다. 프롬프트로 학습 웹앱을 만들고, 적응형 로직과 RAG 피드백을 화면에 연결합니다.</p>
+            <div class="step-cols">
+              <div>
+                <h4>배우는 것</h4>
+                <ul class="learn">
+                  <li>프롬프트로 퀴즈·단어 카드·복습 화면 제작</li>
+                  <li>난이도 조정, 진행률, 즉각 피드백 구조 연결</li>
+                  <li>만든 앱을 링크로 배포해 공유하는 법</li>
+                </ul>
+              </div>
+              <div class="output">
+                <h4>포트폴리오 산출물</h4>
+                <p>실제로 동작하는 AI 학습 웹/앱 데모 링크</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">6</div>
+          <div class="step-card">
+            <div class="step-top"><h3>UX/UI·피그마 + 포토샵·일러스트</h3><span class="badge b-req">필수</span></div>
+            <p class="why">앱이 “돌아가는 것”에서 “쓸 만한 것”으로 바뀌고, 교재 첨부물이 완성형으로 마감되는 단계입니다. 화면 설계와 교재 디자인을 함께 다룹니다.</p>
+            <div class="step-cols">
+              <div>
+                <h4>배우는 것</h4>
+                <ul class="learn">
+                  <li>학습 흐름(온보딩 → 학습 → 복습) 화면 설계와 피그마 시안</li>
+                  <li>교재 삽화·아이콘, 워크시트 레이아웃과 인쇄용 편집</li>
+                  <li>앱 화면에 들어갈 이미지 자산 제작 (GTQ 연계 가능)</li>
+                </ul>
+              </div>
+              <div class="output">
+                <h4>포트폴리오 산출물</h4>
+                <p>화면 설계안과 첨부 교재 완성본</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 포트폴리오 구성안 -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Portfolio Structure</span>
+        <h2>공식 기준에 맞춘 포트폴리오 구성안</h2>
+        <p>세부 양식은 Portfolio Development 수업과 지도교수를 통해 확정해야 하지만, 공식 기준(통합성·구체적 결과물·실용성)과 주요 구성 요소(수업안·단원 계획)는 홈페이지에 명시돼 있습니다. 아래 구성은 그 기준에 맞춰 제안하는 틀입니다.</p>
+      </div>
+      <div class="outline">
+        <div class="outline-row">
+          <div class="no">01</div>
+          <h3>프로젝트 개요</h3>
+          <p>대상 학습자, 학습 목표, 그리고 <b>Techniques·Materials에서 배운 교수법을 어디에 적용했는지</b>를 명시합니다. Lesson Design 수업안과 Course Design 단원 계획을 여기에 연결하면 공식 기준의 “통합성”이 드러납니다.</p>
+        </div>
+        <div class="outline-row">
+          <div class="no">02</div>
+          <h3>AI 학습 웹/앱 데모</h3>
+          <p><b>실제로 동작하는 링크</b>와 주요 화면 캡처를 함께 둡니다. 적응형 난이도와 복습 큐가 어떻게 동작하는지, 머신러닝 개인화 원리를 어떤 규칙으로 구현했는지 설명을 붙입니다.</p>
+        </div>
+        <div class="outline-row">
+          <div class="no">03</div>
+          <h3>교재 첨부</h3>
+          <p>워크시트, 문항 세트, 피드백 설계 문서를 첨부합니다. 앱 속 콘텐츠가 <b>교재로서도 완성도가 있는지</b>를 보여주는 부분입니다.</p>
+        </div>
+        <div class="outline-row">
+          <div class="no">04</div>
+          <h3>LLM&amp;RAG 설계와 제작 과정</h3>
+          <p>교재를 어떻게 검색 근거로 만들었는지, 프롬프트를 어떻게 설계했고 환각을 어떻게 검증했는지 기록합니다. <b>AI 활용 역량을 숨기지 말고 설계 능력으로 보여주는 것</b>이 포인트입니다.</p>
+        </div>
+        <div class="outline-row">
+          <div class="no">05</div>
+          <h3>결과와 개선점</h3>
+          <p>사용자 테스트 반응과 학습 로그 분석 결과, 다음 버전 계획을 적습니다. 한 번 만들고 끝이 아니라 <b>데이터로 개선 사이클을 돌릴 수 있는 사람</b>이라는 인상을 남깁니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 우선순위 -->
+  <section id="priority">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Priority</span>
+        <h2>시간이 얼마나 있느냐에 따라</h2>
+        <p>여섯 단계를 전부 밟는 게 이상적이지만, 일정이 빠듯하면 핵심부터 잡는 순서가 있습니다. 본인 상황에 맞는 탭을 눌러보세요.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="시간 상황별 추천 경로">
+        <button class="tab" role="tab" aria-selected="true" data-panel="p-fast">시간이 빠듯할 때</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-std">표준 경로</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-max">차별화까지</button>
+      </div>
+
+      <div class="panel" id="p-fast" role="tabpanel">
+        <h3>핵심 결과물부터 확보</h3>
+        <p>포트폴리오 제출이 가깝다면 콘텐츠 생산(1단계)과 LLM&amp;RAG(4단계), 앱 제작(5단계)으로 “동작하는 데모 + 교재 기반 AI 튜터”를 먼저 완성합니다. 파이썬은 RAG 과정에서 필요한 만큼 병행하고, 디자인 마감은 제출 후에도 보완할 수 있습니다.</p>
+        <div class="flow">
+          <span class="node">1 AI 파운데이션</span><span class="arrow">→</span>
+          <span class="node hot">4 LLM&amp;RAG</span><span class="arrow">→</span>
+          <span class="node hot">5 AI 에이전트·바이브 코딩</span>
+        </div>
+        <p class="result">확보되는 것: <b>학습 앱 데모 링크 + 교재 기반 AI 튜터 + 문항 세트</b></p>
+      </div>
+
+      <div class="panel" id="p-std" role="tabpanel" hidden>
+        <h3>여섯 단계로 완성형 포트폴리오</h3>
+        <p>대부분의 경우 추천하는 경로입니다. 파이썬과 머신러닝 원리까지 갖춰 적응형 로직의 근거를 설명할 수 있고, 화면 설계와 교재 마감까지 한 번에 충족합니다.</p>
+        <div class="flow">
+          <span class="node">1 AI 파운데이션</span><span class="arrow">→</span>
+          <span class="node">2 파이썬</span><span class="arrow">→</span>
+          <span class="node">3 머신러닝·딥러닝 이해</span><span class="arrow">→</span>
+          <span class="node hot">4 LLM&amp;RAG</span><span class="arrow">→</span>
+          <span class="node hot">5 앱 제작</span><span class="arrow">→</span>
+          <span class="node">6 디자인 마감</span>
+        </div>
+        <p class="result">확보되는 것: <b>AI 학습 앱 + 적응형 로직 근거 + 완성형 첨부 교재</b></p>
+      </div>
+
+      <div class="panel" id="p-max" role="tabpanel" hidden>
+        <h3>머신러닝 심화 실습까지 확장해 차별화</h3>
+        <p>졸업 후 에듀테크·콘텐츠 직무까지 노린다면, 표준 경로에 학습 데이터 분석 심화를 더합니다. 실제 사용자 로그로 정답률 예측 모델을 작은 규모로 실습해 보면 “개인화를 데이터로 검증해 본 사람”이라는 포지션이 됩니다. 딥러닝 모델을 처음부터 학습시키는 수준까지는 필요하지 않습니다.</p>
+        <div class="flow">
+          <span class="node">1~6 표준 경로</span><span class="arrow">→</span>
+          <span class="node hot">학습 로그 분석·예측 모델 실습</span>
+        </div>
+        <p class="result">확보되는 것: <b>앱·교재·데이터 검증을 아우르는 AI 학습 콘텐츠 포트폴리오</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상담 포인트 -->
+  <section>
+    <div class="wrap">
+      <div class="quote">
+        <p>“영어 잘하는 사람”은 많지만,<br><span class="em">교재 기반 AI 학습 앱을 직접 만들어본 TESOL 대학원생</span>은 드뭅니다.</p>
+        <small>학교 수업이 이론이라면, 이 과정은 그 이론을 결과물로 바꾸는 실습입니다. 공식 기준인 “이론과 실제를 잇는 구체적 결과물”에 정확히 맞는 방향이라, 대학원 일정과 병행해도 포트폴리오 한 편이 완성되는 구조입니다.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>상담에서 자주 나오는 질문</h2>
+      </div>
+      <details>
+        <summary>듀오링고처럼 하려면 머신러닝·딥러닝을 꼭 배워야 하나요?</summary>
+        <div class="a">원리는 배워야 하지만, 딥러닝 모델을 처음부터 학습시키는 수준까지는 아닙니다. 실제 듀오링고는 Birdbrain이라는 머신러닝 시스템으로 정답 확률과 난이도를 예측하지만, 그건 수천만 명 데이터로 매일 재학습하는 운영 규모의 AI입니다. 포트폴리오에서는 <b>개인화 원리를 이해하고, 파이썬으로 규칙 기반 난이도 조정·복습 추천을 구현해 근거를 설명하는 것</b>이 맞는 수준입니다.</div>
+      </details>
+      <details>
+        <summary>파이썬은 왜 필요한가요? 바이브 코딩만으로는 안 되나요?</summary>
+        <div class="a">화면만 만드는 거라면 바이브 코딩으로 충분하지만, <b>교재 기반 AI 튜터(RAG)와 학습 데이터 분석</b>은 파이썬이 있어야 구현과 검증이 됩니다. 교재 문서를 임베딩하고, AI API를 호출하고, 정답률 로그를 분석하는 작업이 모두 파이썬 영역입니다. 개발자 수준이 아니라 AI 활용에 필요한 만큼만 배우는 단계로 설계했습니다.</div>
+      </details>
+      <details>
+        <summary>LLM&amp;RAG가 정확히 뭔가요?</summary>
+        <div class="a">LLM은 ChatGPT 같은 대형 언어모델, RAG는 그 모델이 답하기 전에 <b>내 교재 문서를 먼저 검색해 근거로 삼게 하는 방식</b>입니다. 그냥 LLM에게 물으면 교재와 무관한 답이나 틀린 답(환각)이 나올 수 있지만, RAG를 붙이면 본인 교재 범위 안에서 출처를 대며 답하는 AI 튜터가 됩니다. 교재 첨부와 앱이 하나로 연결되는 지점이라 포트폴리오 차별점이 됩니다.</div>
+      </details>
+      <details>
+        <summary>학교에서 포트폴리오 양식을 안 줬는데, 이 구성으로 괜찮을까요?</summary>
+        <div class="a">공식 홈페이지를 확인한 결과, <b>세부 양식·분량 규격은 공개돼 있지 않고</b> 기준(통합성·구체적 결과물·실용성)과 절차만 명시돼 있습니다. 세부 양식은 Portfolio Development 수업과 지도교수를 통해 확정하는 구조로 보입니다. 위 구성안은 공식 기준에 맞춰 제안한 틀이므로, 학교에서 양식이 나오면 이 덩어리들을 그 틀에 재배치하면 됩니다. 자세한 내용은 <a href="#official">공식 홈페이지 확인 결과</a>를 참고하세요.</div>
+      </details>
+      <details>
+        <summary>코딩을 전혀 모르는데 따라갈 수 있나요?</summary>
+        <div class="a">네. 파이썬 단계는 입문부터 시작해 AI API 호출과 데이터 처리까지만 다루고, 앱 제작은 프롬프트로 화면과 기능을 만들며 수정해 나가는 바이브 코딩 방식입니다. 개발자가 되는 과정이 아니라 <b>교육 콘텐츠를 제품으로 구현하는 과정</b>에 가깝습니다.</div>
+      </details>
+      <details>
+        <summary>AI로 만든 것을 포트폴리오에 밝혀도 되나요?</summary>
+        <div class="a">밝히는 편이 유리합니다. 핵심은 “AI가 다 했다”가 아니라 <b>학습 목표에 맞게 프롬프트와 RAG를 설계하고, 생성물을 검수·검증했다</b>는 기록입니다. 구성안 04번(LLM&amp;RAG 설계와 제작 과정)이 그 증거 역할을 합니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="wrap">
+      <div class="foot-box">
+        <div>
+          <h3>상담 요약이 필요하신가요?</h3>
+          <p>추천 교육과정 순서와 포트폴리오 구성안을 텍스트로 복사해 메모나 메시지에 바로 붙여넣을 수 있습니다.</p>
+        </div>
+        <button class="copy-btn" id="copyBtn">상담 요약 복사하기</button>
+      </div>
+      <p class="fineprint">학교 관련 내용은 2026-12-28에 한국외국어대학교 TESOL대학원 공식 홈페이지 교육과정 페이지와 2026학년도 후기 오리엔테이션 학사 안내에서 확인한 기준입니다. 세부 포트폴리오 양식은 Portfolio Development 수업·지도교수 확인이 필요하며, 학원 과정의 실제 개강 일정·수강료·구성은 상담 시점의 운영 기준에 따라 확인이 필요합니다.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  /* ---------- 학습 앱 데모 ---------- */
+  var QUESTIONS = [
+    { kind:"문법 · 빈칸 채우기", text:"She ___ to school every day.", sub:"알맞은 동사 형태를 고르세요.",
+      opts:["go","goes","going","gone"], answer:1,
+      ok:"3인칭 단수 주어(She)에는 동사에 -s를 붙여 goes가 됩니다. (교재 Unit 3 근거)",
+      no:"주어가 She(3인칭 단수)라서 동사에 -s가 붙은 goes가 정답입니다. (교재 Unit 3 근거)" },
+    { kind:"어휘 · 단어 카드", text:"resilient", sub:"이 단어의 뜻으로 알맞은 것은?",
+      opts:["예민한","회복력이 있는","지루한","비싼"], answer:1,
+      ok:"resilient는 어려움에서 빠르게 회복하는 ‘회복력 있는’이라는 뜻입니다. (교재 Unit 5 근거)",
+      no:"resilient는 ‘회복력이 있는, 탄력적인’이라는 뜻입니다. (교재 Unit 5 근거)" },
+    { kind:"회화 · 상황 표현", text:"“Could you say that again?”", sub:"이 표현을 쓰는 상황은?",
+      opts:["상대 말을 못 알아들었을 때","작별 인사를 할 때","가격을 물을 때","길을 안내할 때"], answer:0,
+      ok:"못 알아들었을 때 다시 말해 달라고 정중히 요청하는 표현입니다. (교재 Unit 2 근거)",
+      no:"“다시 한 번 말씀해 주시겠어요?” — 못 알아들었을 때 쓰는 표현입니다. (교재 Unit 2 근거)" }
+  ];
+  var idx = 0, picked = -1, checked = false, score = 0;
+  var area = document.getElementById('quizArea');
+  var fb = document.getElementById('feedback');
+  var btn = document.getElementById('checkBtn');
+  var bar = document.getElementById('bar');
+  var barWrap = document.getElementById('barWrap');
+  var streak = document.getElementById('streak');
+
+  function setProgress(done){
+    var pct = Math.round(done / QUESTIONS.length * 100);
+    bar.style.width = pct + '%';
+    barWrap.setAttribute('aria-valuenow', pct);
+  }
+  function render(){
+    var q = QUESTIONS[idx];
+    picked = -1; checked = false;
+    fb.className = 'feedback'; fb.innerHTML = '';
+    btn.textContent = '확인'; btn.disabled = true;
+    setProgress(idx);
+    streak.textContent = '🔥 ' + score;
+    var html = '<div class="q-kind">' + q.kind + ' · ' + (idx+1) + '/' + QUESTIONS.length + '</div>'
+      + '<div class="q-text">' + q.text + '</div>'
+      + '<div class="q-sub">' + q.sub + '</div><div class="opts">';
+    q.opts.forEach(function(o, i){
+      html += '<button class="opt" data-i="' + i + '">' + o + '</button>';
+    });
+    html += '</div>';
+    area.innerHTML = html;
+    area.querySelectorAll('.opt').forEach(function(el){
+      el.addEventListener('click', function(){
+        if (checked) return;
+        picked = parseInt(el.getAttribute('data-i'), 10);
+        area.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+        el.classList.add('sel');
+        btn.disabled = false;
+      });
+    });
+  }
+  function renderDone(){
+    setProgress(QUESTIONS.length);
+    streak.textContent = '🔥 ' + score;
+    fb.className = 'feedback'; fb.innerHTML = '';
+    area.innerHTML = '<div class="q-kind">학습 완료</div>'
+      + '<div class="q-text">🎉 ' + QUESTIONS.length + '문제 중 ' + score + '문제 정답!</div>'
+      + '<div class="q-sub">포트폴리오에서는 이 자리에 본인이 설계한 교재의 단원·문항이 들어가고, 피드백은 LLM&amp;RAG가 교재를 근거로 생성합니다. 난이도 조정과 복습 추천 로직까지 — AI 학습 앱의 핵심 골격이 이렇게 완성됩니다.</div>';
+    btn.textContent = '다시 풀어보기';
+    btn.disabled = false;
+  }
+  btn.addEventListener('click', function(){
+    if (idx >= QUESTIONS.length){ idx = 0; score = 0; render(); return; }
+    var q = QUESTIONS[idx];
+    if (!checked){
+      checked = true;
+      var right = picked === q.answer;
+      if (right) score++;
+      area.querySelectorAll('.opt').forEach(function(el, i){
+        el.disabled = true;
+        el.classList.remove('sel');
+        if (i === q.answer) el.classList.add('right');
+        else if (i === picked) el.classList.add('wrong');
+      });
+      fb.className = 'feedback show ' + (right ? 'ok' : 'no');
+      fb.innerHTML = '<b>' + (right ? '정답입니다!' : '아쉬워요, 정답을 확인하세요.') + '</b>'
+        + (right ? q.ok : q.no)
+        + '<span class="adapt">적응형 로직: ' + (right ? '다음 문항 난이도를 한 단계 올립니다 ↑' : '같은 개념을 쉬운 문항으로 다시 연습합니다 ↓') + '</span>';
+      streak.textContent = '🔥 ' + score;
+      setProgress(idx + 1);
+      btn.textContent = idx === QUESTIONS.length - 1 ? '결과 보기' : '다음 문제';
+    } else {
+      idx++;
+      if (idx >= QUESTIONS.length) renderDone(); else render();
+    }
+  });
+  render();
+
+  /* ---------- 우선순위 탭 ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      document.querySelectorAll('[role="tabpanel"]').forEach(function(p){ p.hidden = true; });
+      document.getElementById(tab.getAttribute('data-panel')).hidden = false;
+    });
+  });
+
+  /* ---------- 상담 요약 복사 ---------- */
+  var copyBtn = document.getElementById('copyBtn');
+  var SUMMARY = [
+    '[TESOL 포트폴리오 교육과정 안내]',
+    '',
+    '공식 홈페이지 확인 결과 (2026-12-28)',
+    '- 졸업 포트폴리오 공식 기준: 통합성 / 이론과 실제를 잇는 구체적 결과물 / 실용성',
+    '- Lesson Design 수업안·Course Design 단원 계획이 포트폴리오 주요 구성 요소',
+    '- 포트폴리오 트랙 28학점, Portfolio Development 이수 필수, 2학기 수료 후 트랙 신청',
+    '- 세부 양식·분량 규격은 홈페이지에 공개되지 않음 → Portfolio Development 수업·지도교수 확인 필요',
+    '',
+    '머신러닝·딥러닝 필요 여부',
+    '- 실제 듀오링고는 Birdbrain 머신러닝으로 난이도·복습 시점을 개인화함 (운영 규모)',
+    '- 포트폴리오에는 모델을 처음부터 학습시키는 딥러닝까지는 불필요',
+    '- 개인화 원리 이해 + 파이썬 규칙 기반 구현 + LLM&RAG 활용이 맞는 수준',
+    '',
+    '추천 교육과정 순서',
+    '1. AI 파운데이션·프롬프트 입문 — 레벨별 문항·예문·피드백 콘텐츠 생산',
+    '2. 파이썬 기초 (신규) — AI API 호출, 문항 데이터 처리, 학습 로그 분석',
+    '3. 머신러닝·딥러닝 이해 (신규) — 학습자 모델·난이도 예측·간격 반복 원리',
+    '4. LLM & RAG (신규·핵심) — 교재 기반 AI 튜터, 환각 검증',
+    '5. AI 에이전트 + 바이브 코딩 (핵심) — 학습 웹/앱 제작·배포',
+    '6. UX/UI·피그마 + 포토샵·일러스트 — 화면 설계와 교재 마감',
+    '',
+    '포트폴리오 구성안',
+    '01 프로젝트 개요 (대상 학습자·학습 목표·교수법 적용 근거·수업안/단원 계획 연결)',
+    '02 AI 학습 웹/앱 데모 (동작하는 링크 + 적응형 로직 설명)',
+    '03 교재 첨부 (워크시트·문항 세트·피드백 설계)',
+    '04 LLM&RAG 설계와 제작 과정 (프롬프트 설계·환각 검증 기록)',
+    '05 결과와 개선점 (사용자 테스트·학습 로그 분석·다음 버전 계획)',
+    '',
+    '시간이 빠듯하면 1→4→5단계로 결과물부터 확보하고, 표준 경로는 1→2→3→4→5→6단계입니다.'
+  ].join('\n');
+  copyBtn.addEventListener('click', function(){
+    function done(){
+      copyBtn.textContent = '복사됐습니다 ✓';
+      setTimeout(function(){ copyBtn.textContent = '상담 요약 복사하기'; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(SUMMARY).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = SUMMARY;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) { copyBtn.textContent = '복사에 실패했습니다'; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
