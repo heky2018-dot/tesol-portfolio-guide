@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
+<script>document.documentElement.classList.add("js");</script>
 <title>AI 웹 제작 포트폴리오 과정 안내</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
@@ -216,6 +217,102 @@
   .copy-btn:hover{filter:brightness(1.08)}
   .fineprint{margin-top:18px;font-size:13px;color:var(--muted);max-width:64em}
 
+
+  /* ---------- 제작 표기 ---------- */
+  .made-with{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--phone);color:#e8ecf8;
+    font-size:13.5px;padding:9px 16px;border-radius:999px}
+  .made-with b{color:#7ee2b8}
+  .mw-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;color:#8b98ff}
+  .editor-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;background:var(--phone);
+    color:#c9d2ea;border-radius:14px;padding:13px 18px;font-size:13.5px}
+  .eb-dots{display:inline-flex;gap:6px}
+  .eb-dots i{width:11px;height:11px;border-radius:50%}
+  .eb-dots i:nth-child(1){background:#ff5f57}.eb-dots i:nth-child(2){background:#febc2e}.eb-dots i:nth-child(3){background:#28c840}
+  .eb-file{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:#fff;
+    background:rgba(255,255,255,.12);padding:3px 10px;border-radius:6px}
+  .eb-lang{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#7ee2b8;font-weight:700}
+
+  /* ---------- 캐러셀 ---------- */
+  .journey{padding-top:8px}
+  .carousel{position:relative}
+  .carousel:focus-visible{outline:3px solid var(--indigo);outline-offset:6px;border-radius:24px}
+  .car-viewport{overflow:hidden;border-radius:24px}
+  .car-track{display:flex;transition:transform .6s cubic-bezier(.22,.9,.28,1);will-change:transform}
+  .car-slide{flex:0 0 100%;min-height:300px;display:flex;align-items:center;gap:8px;
+    padding:44px 52px;border:1px solid var(--line);border-radius:24px;background:var(--surface);overflow:hidden;position:relative}
+  .car-slide::before{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;
+    background:radial-gradient(560px 300px at 88% -10%,var(--car-glow),transparent 65%)}
+  .s-green{--car-accent:var(--green-d);--car-glow:var(--green-bg)}
+  .s-indigo{--car-accent:var(--indigo);--car-glow:var(--indigo-bg)}
+  .s-coral{--car-accent:var(--coral);--car-glow:var(--coral-bg)}
+  .s-amber{--car-accent:var(--amber);--car-glow:var(--amber-bg)}
+  .car-no{font-size:clamp(84px,13vw,150px);font-weight:800;line-height:1;letter-spacing:-.05em;flex:none;
+    color:transparent;-webkit-text-stroke:2.5px var(--car-accent);opacity:.5;user-select:none}
+  .car-body{position:relative;max-width:36em}
+  .car-tag{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--car-accent)}
+  .car-body h3{font-size:clamp(23px,3.2vw,32px);font-weight:800;margin:8px 0 10px}
+  .car-body p{color:var(--muted);font-size:16px}
+  .car-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .car-chips span{font-size:13px;font-weight:700;background:var(--surface2);border:1px solid var(--line);
+    padding:6px 13px;border-radius:999px}
+  .car-slide .car-body>*{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+  .car-slide.active .car-body>*{opacity:1;transform:none}
+  .car-slide.active .car-body>*:nth-child(2){transition-delay:.08s}
+  .car-slide.active .car-body>*:nth-child(3){transition-delay:.16s}
+  .car-slide.active .car-body>*:nth-child(4){transition-delay:.24s}
+  .car-controls{display:flex;align-items:center;gap:16px;margin-top:18px}
+  .car-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    transition:border-color .15s,transform .15s,background .15s}
+  .car-btn:hover{border-color:var(--green);transform:translateY(-2px)}
+  .car-dots{display:flex;gap:8px;flex:1;justify-content:center}
+  .car-dot{width:12px;height:12px;min-height:12px;border-radius:999px;border:0;padding:0;background:var(--line);
+    transition:width .35s ease,background .35s ease}
+  .car-dot.on{width:34px;background:var(--green)}
+  .car-count{font-size:14px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+  .car-progress{height:4px;border-radius:999px;background:var(--surface2);margin-top:14px;overflow:hidden}
+  .car-progress i{display:block;height:100%;width:0;background:var(--green);border-radius:999px}
+
+  /* ---------- 애니메이션 ---------- */
+  @keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+  @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(10,157,99,.45)}70%{box-shadow:0 0 0 9px rgba(10,157,99,0)}100%{box-shadow:0 0 0 0 rgba(10,157,99,0)}}
+  @keyframes arrowNudge{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(5px)}}
+  @keyframes roadFlow{from{background-position:0 0}to{background-position:0 200px}}
+  .hero-grid>div:first-child>*{animation:heroUp .7s cubic-bezier(.22,.9,.28,1) both}
+  .hero-grid>div:first-child>*:nth-child(2){animation-delay:.08s}
+  .hero-grid>div:first-child>*:nth-child(3){animation-delay:.16s}
+  .hero-grid>div:first-child>*:nth-child(4){animation-delay:.24s}
+  .hero-grid>div:first-child>*:nth-child(5){animation-delay:.32s}
+  .hero-grid>div:first-child>*:nth-child(6){animation-delay:.4s}
+  .hero-grid>div:first-child>*:nth-child(7){animation-delay:.48s}
+  .demo-col{animation:heroUp .8s .25s cubic-bezier(.22,.9,.28,1) both}
+  .phone{animation:floaty 3.4s ease-in-out infinite alternate}
+  .eyebrow::before{animation:pulseDot 2.2s ease-out infinite}
+  .road::before{background:linear-gradient(var(--green),var(--indigo),var(--green));background-size:100% 200px;animation:roadFlow 3.2s linear infinite}
+  .present-step:not(:last-child)::after{animation:arrowNudge 1.8s ease-in-out infinite}
+  .diag article,.link-map article,.present-step,.step-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .diag article:hover,.link-map article:hover,.present-step:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:var(--shadow)}
+  .step-card:hover{border-color:var(--green)}
+  .step .num{transition:transform .25s ease}
+  .step:hover .num{transform:scale(1.1)}
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.9,.28,1);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (max-width:860px){
+    .car-slide{flex-direction:column;align-items:flex-start;justify-content:center;min-height:340px;padding:32px 26px;gap:2px}
+    .car-no{font-size:72px}
+    .car-body p{font-size:15px}
+    .eb-lang{margin-left:0}
+    .present-step:not(:last-child)::after{animation:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-grid>div:first-child>*,.demo-col,.phone,.eyebrow::before,.road::before,
+    .present-step:not(:last-child)::after{animation:none !important}
+    .car-track{transition:none}
+    .car-slide .car-body>*{opacity:1;transform:none;transition:none}
+    .js .reveal{opacity:1;transform:none;transition:none}
+  }
+
   @media (max-width:860px){
     .hero{padding:30px 0 40px}
     .hero-grid{grid-template-columns:1fr;gap:36px}
@@ -252,21 +349,23 @@
       </p>
       <p class="basis">
         <span class="basis-tag">설계 근거</span>
-        이 교육과정은 <b>담당 멘토가 학교에 직접 알아본 내용을 토대로</b> 만들었습니다.
+        본 교육과정은 <b>담당 교육책임이 학교에 직접 알아본 내용을 토대로</b> 설계되었습니다.
         TESOL대학원 홈페이지의 <b>Portfolio Overview</b>와 <b>대학원 전화 확인을 교차 검증</b>해
         포트폴리오 구성 요소와 심사 기준을 확인했고, 그 기준에 맞춰 학원에서 배우고 만드는 순서로 설계했습니다.
       </p>
       <nav class="chips" aria-label="페이지 목차">
         <a href="#official">교차 검증한 포트폴리오 기준</a>
         <a href="#ml">머신러닝·딥러닝이 들어가는 이유</a>
-        <a href="#roadmap">추천 교육과정 로드맵</a>
+        <a href="#journey">완성 흐름</a>
+        <a href="#roadmap">교육과정 로드맵</a>
         <a href="#portfolio">포트폴리오 구성</a>
         <a href="#continue">학습을 이어가는 법</a>
         <a href="#diff">개발자 과정과의 차이</a>
         <a href="#presentation">포트폴리오 발표</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
-      <p class="hero-note">옆 화면은 <b>함께 만들 결과물의 예시</b>입니다. 직접 눌러보세요 — 정답 여부에 따라 다음 난이도가 조정되는 적응형 구조까지가 목표입니다.</p>
+      <p class="made-with"><span class="mw-code">&lt;/&gt;</span> 이 페이지는 <b>VS Code</b>에서 <b>HTML · CSS</b>로 직접 제작했습니다.</p>
+      <p class="hero-note">옆 화면은 <b>이 과정에서 완성하는 결과물의 예시</b>입니다. 직접 눌러보세요 — 정답 여부에 따라 다음 난이도가 조정되는 적응형 구조까지가 목표입니다.</p>
     </div>
 
     <div class="demo-col">
@@ -289,6 +388,75 @@
 </header>
 
 <main>
+
+  <!-- 포트폴리오 완성 흐름 캐러셀 -->
+  <section id="journey" class="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Portfolio Journey</span>
+        <h2>포트폴리오가 완성되는 흐름</h2>
+        <p>교수 철학에서 발표까지, 다섯 단계가 하나의 이야기로 이어집니다. 화살표나 점을 눌러 단계를 넘겨보세요.</p>
+      </div>
+      <div class="carousel" id="journeyCarousel" role="region" aria-roledescription="캐러셀" aria-label="포트폴리오 완성 흐름" tabindex="0">
+        <div class="car-viewport">
+          <div class="car-track" id="carTrack">
+            <article class="car-slide s-green" aria-roledescription="슬라이드" aria-label="1 / 5 교수 철학">
+              <div class="car-no" aria-hidden="true">01</div>
+              <div class="car-body">
+                <span class="car-tag">Teaching Philosophy</span>
+                <h3>교수 철학을 세웁니다</h3>
+                <p>“나는 왜 이렇게 가르치는가”를 먼저 정합니다. 이후 단원 설계, 적응형 로직, AI 피드백 방식이 전부 이 철학에서 나왔다는 출발점이 됩니다.</p>
+                <div class="car-chips"><span>교수 철학 문서</span><span>학습자 이해</span><span>설계 원칙</span></div>
+              </div>
+            </article>
+            <article class="car-slide s-indigo" aria-roledescription="슬라이드" aria-label="2 / 5 단원 계획과 교재">
+              <div class="car-no" aria-hidden="true">02</div>
+              <div class="car-body">
+                <span class="car-tag">Unit Plan &amp; Materials</span>
+                <h3>단원 계획과 교재를 설계합니다</h3>
+                <p>대상 학습자와 학습 목표를 정하고 수업안 4개와 첨부 교재를 완성합니다. AI로 생산한 문항 세트에 디자인 마감을 얹어 완성형 교재로 만듭니다.</p>
+                <div class="car-chips"><span>단원 계획 1개</span><span>수업안 4개</span><span>첨부 교재</span></div>
+              </div>
+            </article>
+            <article class="car-slide s-coral" aria-roledescription="슬라이드" aria-label="3 / 5 AI 학습 웹사이트">
+              <div class="car-no" aria-hidden="true">03</div>
+              <div class="car-body">
+                <span class="car-tag">Educational Website</span>
+                <h3>교재가 살아 움직이는 AI 학습 웹사이트</h3>
+                <p>파이썬과 LLM&amp;RAG로 교재 기반 AI 튜터를 만들고, 적응형 난이도와 복습 큐를 연결합니다. 실제로 동작하는 링크로 제출하는 결과물입니다.</p>
+                <div class="car-chips"><span>교재 기반 AI 튜터</span><span>적응형 난이도</span><span>복습 큐</span></div>
+              </div>
+            </article>
+            <article class="car-slide s-amber" aria-roledescription="슬라이드" aria-label="4 / 5 데이터 기반 성찰">
+              <div class="car-no" aria-hidden="true">04</div>
+              <div class="car-body">
+                <span class="car-tag">Reflective Journal</span>
+                <h3>학습 데이터로 성찰합니다</h3>
+                <p>정답률·오답 패턴·반응 시간을 분석해 개선점을 찾고, 고쳐서 다시 올립니다. 감상이 아닌 데이터로 쓴 성찰 저널이 이론과 실제를 잇는 증거가 됩니다.</p>
+                <div class="car-chips"><span>학습 로그 분석</span><span>오답 패턴</span><span>개선 기록</span></div>
+              </div>
+            </article>
+            <article class="car-slide s-green" aria-roledescription="슬라이드" aria-label="5 / 5 포트폴리오 발표">
+              <div class="car-no" aria-hidden="true">05</div>
+              <div class="car-body">
+                <span class="car-tag">Presentation &amp; Q&amp;A</span>
+                <h3>발표에서 연결을 증명합니다</h3>
+                <p>준비 5분, 발표 10분, 질의응답 10분. 교수 철학·수업 계획·수업 계획 및 자료 세 섹션의 연관성을 제시하고, 설계 근거로 질문에 답합니다.</p>
+                <div class="car-chips"><span>발표 10분</span><span>질의응답 10분</span><span>패널 3명</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="car-controls">
+          <button class="car-btn" id="carPrev" aria-label="이전 단계">←</button>
+          <div class="car-dots" id="carDots" role="tablist" aria-label="단계 선택"></div>
+          <span class="car-count" id="carCount" aria-live="polite">1 / 5</span>
+          <button class="car-btn" id="carNext" aria-label="다음 단계">→</button>
+        </div>
+        <div class="car-progress" aria-hidden="true"><i id="carBar"></i></div>
+      </div>
+    </div>
+  </section>
   <!-- 교차 검증한 포트폴리오 기준 -->
   <section id="official">
     <div class="wrap">
@@ -381,12 +549,12 @@
     </div>
   </section>
 
-  <!-- 진단 -->
+  <!-- 학교 수업과 학원 과정의 역할 -->
   <section>
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">Diagnosis</span>
-        <h2>지금 위치에서 무엇이 필요한가</h2>
+        <span class="kicker">Roles &amp; Focus</span>
+        <h2>학교 수업과 학원 과정의 역할</h2>
         <p>학교 수업이 이론과 교수법을 채운다면, 학원 과정은 그 이론을 교재·웹사이트·데이터 증거로 바꾸는 제작 역량을 채웁니다.</p>
       </div>
       <div class="diag">
@@ -429,7 +597,7 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">Curriculum Roadmap</span>
-        <h2>추천 교육과정 — 이 순서로 배우고 만듭니다</h2>
+        <h2>교육과정 로드맵 — 단계별로 배우고 만듭니다</h2>
         <p>단과목 나열이 아니라, 각 단계의 산출물이 다음 단계의 재료가 되는 연계 순서입니다. 파이썬과 LLM&amp;RAG를 중심에 두고, 머신러닝·딥러닝은 개인화와 AI 튜터의 원리를 설계·검증하는 수준까지 다룹니다.</p>
       </div>
 
@@ -752,11 +920,11 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">FAQ</span>
-        <h2>상담에서 자주 나오는 질문</h2>
+        <h2>자주 묻는 질문</h2>
       </div>
       <details>
         <summary>이 교육과정은 어떤 근거로 만든 건가요?</summary>
-        <div class="a">담당 멘토가 <b>학교에 직접 알아본 내용</b>을 토대로 만들었습니다. TESOL대학원 홈페이지의 Portfolio Overview와 대학원 전화 확인을 교차 검증해 포트폴리오 구성 요소(교수 철학, 단원 계획, 성찰 저널, 학과별 시연/교육 웹사이트)와 심사 기준, 발표 형식을 확인했고, 그 기준에 맞춰 학원에서 배우고 만드는 순서를 설계했습니다. 학교 공식 교육과정이 아니라, 확인한 기준에 맞춘 학원의 제작 과정입니다.</div>
+        <div class="a">본 교육과정은 담당 교육책임이 <b>학교에 직접 알아본 내용</b>을 토대로 설계되었습니다. TESOL대학원 홈페이지의 Portfolio Overview와 대학원 전화 확인을 교차 검증해 포트폴리오 구성 요소(교수 철학, 단원 계획, 성찰 저널, 학과별 시연/교육 웹사이트)와 심사 기준, 발표 형식을 확인했고, 그 기준에 맞춰 학원에서 배우고 만드는 순서를 설계했습니다. 학교 공식 교육과정이 아니라, 확인한 기준에 맞춘 학원의 제작 과정입니다.</div>
       </details>
       <details>
         <summary>포트폴리오에 머신러닝·딥러닝이 왜 들어가나요?</summary>
@@ -789,13 +957,19 @@
     <div class="wrap">
       <div class="foot-box">
         <div>
-          <h3>상담 요약이 필요하신가요?</h3>
-          <p>교차 검증한 포트폴리오 기준, 추천 교육과정 순서, 학습을 이어가는 법을 텍스트로 복사해 메모나 메시지에 바로 붙여넣을 수 있습니다.</p>
+          <h3>과정 안내 요약</h3>
+          <p>교차 검증한 포트폴리오 기준, 교육과정 순서, 학습을 이어가는 법을 한눈에 정리한 요약입니다. 텍스트로 복사해 보관할 수 있습니다.</p>
         </div>
-        <button class="copy-btn" id="copyBtn">상담 요약 복사하기</button>
+        <button class="copy-btn" id="copyBtn">안내 요약 복사하기</button>
       </div>
-      <p class="fineprint">포트폴리오 구성 요소·심사 기준·발표 형식은 담당 멘토가 TESOL대학원 홈페이지 Portfolio Overview와 대학원 전화 확인을 교차 검증해 확인한 내용이며, 이 교육과정은 그 내용을 토대로 학원에서 설계한 제작 과정입니다. 학원 과정의 실제 개강 일정·수강료·구성은 상담 시점의 운영 기준에 따라 확인이 필요합니다.</p>
+      <p class="fineprint">포트폴리오 구성 요소·심사 기준·발표 형식은 담당 교육책임이 TESOL대학원 홈페이지 Portfolio Overview와 대학원 전화 확인을 교차 검증해 확인한 내용이며, 이 교육과정은 그 내용을 토대로 학원에서 설계한 제작 과정입니다. 학원 과정의 실제 개강 일정·수강료·구성은 운영 기준에 따라 확인이 필요합니다.</p>
     </div>
+      <div class="editor-bar" aria-label="페이지 제작 정보">
+        <span class="eb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="eb-file">index.html</span>
+        <span class="eb-text">VS Code에서 HTML · CSS로 직접 제작한 페이지입니다.</span>
+        <span class="eb-lang" aria-hidden="true">&lt;html&gt; · .css</span>
+      </div>
   </div>
 </main>
 
@@ -891,13 +1065,13 @@
   });
   render();
 
-  /* ---------- 상담 요약 복사 ---------- */
+  /* ---------- 안내 요약 복사 ---------- */
   var copyBtn = document.getElementById('copyBtn');
   var SUMMARY = [
     '[AI 웹 제작 포트폴리오 과정 안내]',
     '',
     '설계 근거',
-    '- 담당 멘토가 학교에 직접 알아본 내용을 토대로 만든 교육과정',
+    '- 담당 교육책임이 학교에 직접 알아본 내용을 토대로 설계된 교육과정',
     '- TESOL대학원 홈페이지 Portfolio Overview + 대학원 전화 확인 교차 검증',
     '- 포트폴리오 구성: 교수 철학 / 단원 계획(수업안 4개+첨부 교재) / 성찰 저널 / ELT 수업 시연·ELT MT 교육 웹사이트',
     '- 심사 기준: 통합·적용, 학습 증명, 이론과 실제 연결, 본인·동료에게 가치',
@@ -909,7 +1083,7 @@
     '- 학습자 모델·간격 반복·오답 패턴 분석으로 교수 설계를 데이터로 검증',
     '- LLM·RAG 자체가 딥러닝 기술이라 임베딩·생성 원리를 알아야 환각 검증과 피드백 품질 관리 가능',
     '',
-    '추천 교육과정 순서',
+    '교육과정 순서',
     '1. AI 파운데이션·프롬프트 입문 — 레벨별 문항·예문·피드백 콘텐츠 생산',
     '2. 파이썬 기초 — AI API 호출, 문항 데이터 처리, 학습 로그 분석',
     '3. 머신러닝·딥러닝 — 학습자 모델·난이도 추정·간격 반복·임베딩 원리',
@@ -928,7 +1102,7 @@
   copyBtn.addEventListener('click', function(){
     function done(){
       copyBtn.textContent = '복사됐습니다 ✓';
-      setTimeout(function(){ copyBtn.textContent = '상담 요약 복사하기'; }, 2200);
+      setTimeout(function(){ copyBtn.textContent = '안내 요약 복사하기'; }, 2200);
     }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(SUMMARY).then(done, function(){ fallback(); });
@@ -943,6 +1117,94 @@
       document.body.removeChild(ta);
     }
   });
+})();
+</script>
+
+<script>
+(function(){
+  /* ---------- 완성 흐름 캐러셀 ---------- */
+  var track = document.getElementById('carTrack');
+  if (track){
+    var slides = track.children.length;
+    var dotsWrap = document.getElementById('carDots');
+    var count = document.getElementById('carCount');
+    var bar = document.getElementById('carBar');
+    var box = document.getElementById('journeyCarousel');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur = 0, timer = null, startAt = 0, remain = 4500;
+    var DUR = 4500;
+    for (var i = 0; i < slides; i++){
+      var d = document.createElement('button');
+      d.className = 'car-dot'; d.setAttribute('role','tab');
+      d.setAttribute('aria-label', (i+1) + '단계 보기');
+      (function(n){ d.addEventListener('click', function(){ go(n); restart(); }); })(i);
+      dotsWrap.appendChild(d);
+    }
+    var dots = dotsWrap.children;
+    function go(n){
+      cur = (n + slides) % slides;
+      track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+      for (var j = 0; j < slides; j++){
+        track.children[j].classList.toggle('active', j === cur);
+        dots[j].classList.toggle('on', j === cur);
+        dots[j].setAttribute('aria-selected', j === cur ? 'true' : 'false');
+      }
+      count.textContent = (cur + 1) + ' / ' + slides;
+    }
+    function tick(){
+      var left = remain - (Date.now() - startAt);
+      bar.style.width = Math.max(0, Math.min(100, (1 - left / DUR) * 100)) + '%';
+      if (left <= 0){ go(cur + 1); remain = DUR; startAt = Date.now(); }
+      timer = requestAnimationFrame(tick);
+    }
+    function play(){
+      if (reduced || timer) return;
+      startAt = Date.now();
+      timer = requestAnimationFrame(tick);
+    }
+    function pause(){
+      if (!timer) return;
+      cancelAnimationFrame(timer); timer = null;
+      remain = Math.max(600, remain - (Date.now() - startAt));
+    }
+    function restart(){ remain = DUR; bar.style.width = '0%'; if (timer){ cancelAnimationFrame(timer); timer = null; play(); } }
+    document.getElementById('carPrev').addEventListener('click', function(){ go(cur - 1); restart(); });
+    document.getElementById('carNext').addEventListener('click', function(){ go(cur + 1); restart(); });
+    box.addEventListener('mouseenter', pause);
+    box.addEventListener('mouseleave', play);
+    box.addEventListener('focusin', pause);
+    box.addEventListener('focusout', play);
+    box.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft'){ go(cur - 1); restart(); }
+      if (e.key === 'ArrowRight'){ go(cur + 1); restart(); }
+    });
+    var tx = null;
+    box.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; pause(); }, {passive:true});
+    box.addEventListener('touchend', function(e){
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 44){ go(cur + (dx < 0 ? 1 : -1)); restart(); }
+      tx = null; play();
+    }, {passive:true});
+    go(0); play();
+  }
+
+  /* ---------- 스크롤 리빌 ---------- */
+  var targets = document.querySelectorAll(
+    '.sec-head, .diag article, .verdict, .cmp, .step, .outline, .loop-note,' +
+    ' .present-step, .panel-note, .link-map article');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.08, rootMargin: '0px 0px 60px 0px'});
+    targets.forEach(function(el, i){
+      el.classList.add('reveal');
+      el.style.setProperty('--d', ((i % 3) * 0.09) + 's');
+      io.observe(el);
+    });
+  }
 })();
 </script>
 </body>
